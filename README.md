@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Noema
 
 Noema is a small local demo marketplace built with:
@@ -218,3 +219,6 @@ If you are new to the repo, start here:
 ## License
 
 This repository includes an MIT [LICENSE](LICENSE).
+=======
+# Noema
+>>>>>>> 74b05a8a568e6a43f03d68060885e72d0e53a74e
