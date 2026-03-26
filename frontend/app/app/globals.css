@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────
+   Design Tokens — Noema Dark Luxury
+   ────────────────────────────────────────── */
+:root {
+  --bg: #00050d;
+  --primary: #00050d;
+  --primary-container: #0a0f1a;
+  --secondary: #00a36c;
+  --secondary-container: #004d33;
+  --tertiary: #00071b;
+  
+  --surface: #00050d;
+  --surface-container-low: #050a14;
+  --surface-container: #0a0f1a;
+  --surface-container-high: #121826;
+  --surface-container-highest: #1a2130;
+  --surface-container-lowest: #00050d;
+  
+  --text-main: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --accent: #00a36c;
+  --accent-text: #ffffff;
+  --accent-muted: rgba(0, 163, 108, 0.1);
+  
+  --outline: #1e293b;
+  --outline-variant: rgba(148, 163, 184, 0.1);
+  
+  --success: #00a36c;
+  --danger: #ef4444;
+  --danger-muted: rgba(239, 68, 68, 0.1);
+}
+
+/* ──────────────────────────────────────────
+   Base
+   ────────────────────────────────────────── */
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-muted);
+  color: var(--accent-text);
+}
+
+/* ──────────────────────────────────────────
+   Glass Surfaces
+   ────────────────────────────────────────── */
+.glass {
+  background: rgba(10, 15, 26, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--outline-variant);
+  border-radius: 0px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glass:hover {
+  background: rgba(18, 24, 38, 0.8);
+  box-shadow: 0 48px 64px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-static {
+  background: rgba(10, 15, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--outline-variant);
+  border-radius: 0px;
+}
+
+/* ──────────────────────────────────────────
+   Premium Card
+   ────────────────────────────────────────── */
+.card-premium {
+  background: var(--surface-container);
+  border-radius: 0px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card-premium:hover {
+  background: var(--surface-container-high);
+  box-shadow: 0 48px 64px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+/* ──────────────────────────────────────────
+   Glow Effect
+   ────────────────────────────────────────── */
+.glow {
+  box-shadow:
+    0 0 0 1px var(--accent-glow),
+    0 0 40px rgba(139, 92, 246, 0.06);
+}
+
+/* ──────────────────────────────────────────
+   Background Atmosphere
+   ────────────────────────────────────────── */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 70%);
+  pointer-events: none;
+}
+
+.bg-glow-orb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.15),
+    transparent 65%
+  );
+  filter: blur(80px);
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.bg-glow-orb.delay {
+  animation-delay: -10s;
+  animation-duration: 28s;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.1),
+    transparent 65%
+  );
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(40px, -30px); }
+  66% { transform: translate(-20px, 20px); }
+  100% { transform: translate(0, 0); }
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(139, 92, 246, 0.02),
+    transparent
+  );
+  background-size: 100% 200%;
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { background-position: 0% -100%; }
+  100% { background-position: 0% 200%; }
+}
+
+/* ──────────────────────────────────────────
+   Buttons
+   ────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--secondary);
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #005236; /* On secondary fixed variant */
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--primary);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fca5a5;
+  background: var(--danger-muted);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 0.625rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* ──────────────────────────────────────────
+   Inputs
+   ────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+/* ──────────────────────────────────────────
+   Micro-label
+   ────────────────────────────────────────── */
+.micro-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ──────────────────────────────────────────
+   Pulse animation (gentler)
+   ────────────────────────────────────────── */
+.pulse {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+  }
+}
+
+/* ──────────────────────────────────────────
+   Scrollbar
+   ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
